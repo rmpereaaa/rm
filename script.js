@@ -1,3 +1,4 @@
+
 /* =========================================================
    RM PORTFOLIO
    SCRIPT.JS
@@ -548,7 +549,6 @@ function initExam() {
 
                 ${prelimPreview}
 
-
                 ${midtermPreview}
 
 
@@ -800,16 +800,16 @@ const DEFAULT_QUIZ = [
         type: "image/jpeg",
         path: "Mid-quiz 2.jpg",
         preview: "Mid-quiz 2.jpg",
-        period: "Midterm",
-        comment: "28/30"
+        period: "Midterm"
     },
 
     {
-        name: "Mid-long quiz.jpg",
+        name: "Mid-quiz 3.jpg",
         type: "image/jpeg",
-        path: "Mid-long quiz.jpg",
-        preview: "Mid-long quiz.jpg",
-        period: "Midterm"
+        path: "Mid-quiz 3.jpg",
+        preview: "Mid-quiz 3.jpg",
+        period: "Midterm",
+        comment: "28/30"
     }
 
 ];
@@ -847,6 +847,8 @@ const DEFAULT_LAB = [
     }
 
 ];
+
+
 
 /* =========================================================
    GET PERIOD CONTAINER
@@ -947,14 +949,28 @@ function initFlexibleFiles(
 
     if (type === "quiz") {
 
-        /* Remove the earlier WebP filenames after switching to JPG. */
+        /* Remove earlier WebP filenames and migrate the old third quiz name. */
 
-        data = data.filter(fileData =>
-            !fileData || ![
-                "Mid-quiz 1.webp",
-                "Mid-long quiz.webp"
-            ].includes(fileData.name)
-        );
+        data = data
+            .filter(fileData =>
+                !fileData || ![
+                    "Mid-quiz 1.webp",
+                    "Mid-long quiz.webp"
+                ].includes(fileData.name)
+            )
+            .map(fileData => {
+                if (fileData?.name === "Mid-long quiz.jpg") {
+                    return {
+                        ...fileData,
+                        name: "Mid-quiz 3.jpg",
+                        path: fileData.data ? fileData.path : "Mid-quiz 3.jpg",
+                        preview: fileData.data ? (fileData.preview || "Mid-quiz 3.jpg") : "Mid-quiz 3.jpg",
+                        period: "Midterm",
+                        comment: "28/30"
+                    };
+                }
+                return fileData;
+            });
 
         DEFAULT_QUIZ.forEach(requiredFile => {
 
@@ -989,6 +1005,11 @@ function initFlexibleFiles(
                 if (!fileData.preview) {
                     fileData.preview =
                         required.preview;
+                }
+
+                if (required.comment) {
+                    fileData.comment =
+                        required.comment;
                 }
 
             }
@@ -1548,6 +1569,8 @@ function initFlexibleFiles(
 
 }
 
+
+
 /* =========================================================
    CREATE FILE CARD
 ========================================================= */
@@ -1685,8 +1708,8 @@ function renderFileCard({
         </p>
 
         ${
-            type === "quiz" && fileData?.name === "Mid-quiz 2.jpg"
-                ? `<p style="margin:8px 0 0;font-weight:700;color:#234391;font-size:16px;">28/30</p>`
+            type === "quiz" && fileData?.comment
+                ? `<p style="margin:8px 0 0;font-weight:700;color:#234391;font-size:16px;">${escapeHTML(fileData.comment)}</p>`
                 : ""
         }
 
