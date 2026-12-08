@@ -1,3 +1,6 @@
+nag continume yung number paayos
+
+
 /* =========================================================
    RM PORTFOLIO
    SCRIPT.JS
@@ -788,7 +791,7 @@ const DEFAULT_QUIZ = [
 
     {
         name: "Mid-quiz 1.jpg",
-        type: "image/jpeg",
+        type: "image/jpg",
         path: "Mid-quiz 1.jpg",
         preview: "Mid-quiz 1.jpg",
         period: "Midterm"
@@ -796,11 +799,20 @@ const DEFAULT_QUIZ = [
 
     {
         name: "Mid-long quiz.jpg",
-        type: "image/jpeg",
+        type: "image/jpg",
         path: "Mid-long quiz.jpg",
         preview: "Mid-long quiz.jpg",
         period: "Midterm"
-    }
+    },
+
+    {
+        name: "Mid-quiz 2.jpg",
+        type: "image/jpg",
+        path: "Mid-quiz 2.jpg",
+        preview: "Mid-quiz 2.jpg",
+        period: "Midterm",
+        comment: "28/30"
+    },
 
 ];
 
@@ -939,14 +951,28 @@ function initFlexibleFiles(
 
     if (type === "quiz") {
 
-        /* Remove the earlier WebP filenames after switching to JPG. */
+        /* Remove earlier WebP filenames and migrate the old third quiz name. */
 
-        data = data.filter(fileData =>
-            !fileData || ![
-                "Mid-quiz 1.webp",
-                "Mid-long quiz.webp"
-            ].includes(fileData.name)
-        );
+        data = data
+            .filter(fileData =>
+                !fileData || ![
+                    "Mid-quiz 1.webp",
+                    "Mid-long quiz.webp"
+                ].includes(fileData.name)
+            )
+            .map(fileData => {
+                if (fileData?.name === "Mid-long quiz.jpg") {
+                    return {
+                        ...fileData,
+                        name: "Mid-quiz 3.jpg",
+                        path: fileData.data ? fileData.path : "Mid-quiz 3.jpg",
+                        preview: fileData.data ? (fileData.preview || "Mid-quiz 3.jpg") : "Mid-quiz 3.jpg",
+                        period: "Midterm",
+                        comment: "28/30"
+                    };
+                }
+                return fileData;
+            });
 
         DEFAULT_QUIZ.forEach(requiredFile => {
 
@@ -981,6 +1007,11 @@ function initFlexibleFiles(
                 if (!fileData.preview) {
                     fileData.preview =
                         required.preview;
+                }
+
+                if (required.comment) {
+                    fileData.comment =
+                        required.comment;
                 }
 
             }
@@ -1678,6 +1709,11 @@ function renderFileCard({
 
         </p>
 
+        ${
+            type === "quiz" && fileData?.comment
+                ? `<p style="margin:8px 0 0;font-weight:700;color:#234391;font-size:16px;">${escapeHTML(fileData.comment)}</p>`
+                : ""
+        }
 
         <div class="card-actions">
 
