@@ -548,6 +548,7 @@ function initExam() {
 
                 ${prelimPreview}
 
+
                 ${midtermPreview}
 
 
@@ -793,14 +794,16 @@ const DEFAULT_QUIZ = [
         preview: "Mid-quiz 1.jpg",
         period: "Midterm"
     },
-   {
-       name: "Mid-quiz 2.jpg",
-       type: "image/jpeg",
-       path: "Mid-quiz 2.jpg",
-       preview: "Mid-quiz 2.jpg",
-       period: "Midterm",
-       comment: "28/30"
-   },
+
+    {
+        name: "Mid-quiz 2.jpg",
+        type: "image/jpeg",
+        path: "Mid-quiz 2.jpg",
+        preview: "Mid-quiz 2.jpg",
+        period: "Midterm",
+        comment: "28/30"
+    },
+
     {
         name: "Mid-long quiz.jpg",
         type: "image/jpeg",
@@ -844,8 +847,6 @@ const DEFAULT_LAB = [
     }
 
 ];
-
-
 
 /* =========================================================
    GET PERIOD CONTAINER
@@ -1547,8 +1548,6 @@ function initFlexibleFiles(
 
 }
 
-
-
 /* =========================================================
    CREATE FILE CARD
 ========================================================= */
@@ -1685,6 +1684,11 @@ function renderFileCard({
 
         </p>
 
+        ${
+            type === "quiz" && fileData?.name === "Mid-quiz 2.jpg"
+                ? `<p style="margin:8px 0 0;font-weight:700;color:#234391;font-size:16px;">28/30</p>`
+                : ""
+        }
 
         <div class="card-actions">
 
