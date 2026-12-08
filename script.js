@@ -475,6 +475,7 @@ function initExam() {
             card.className = "exam-card";
 
             const isPrelim = index === 0;
+            const isMidterm = index === 1;
 
             const hasFile =
                 isPrelim
@@ -508,6 +509,24 @@ function initExam() {
                 : "";
 
 
+            /* =================================================
+               MIDTERM IMAGE
+            ================================================= */
+
+            const midtermPreview = isMidterm
+                ? `
+                    <div class="exam-image-preview">
+                        <img
+                            src="Mid-exam.webp"
+                            alt="Midterm Exam Preview"
+                            class="academic-view-image"
+                            data-image="Mid-exam.webp"
+                        >
+                    </div>
+                `
+                : "";
+
+
             card.innerHTML = `
 
                 <div class="exam-top">
@@ -524,6 +543,8 @@ function initExam() {
 
 
                 ${prelimPreview}
+
+                ${midtermPreview}
 
 
                 <div class="exam-info">
@@ -743,6 +764,23 @@ const DEFAULT_QUIZ = [
         path: "long quiz.png",
         preview: "long quiz.png",
         period: "Prelim"
+    },
+
+    /* MIDTERM QUIZ IMAGES */
+    {
+        name: "Mid-quiz 1.webp",
+        type: "image/webp",
+        path: "Mid-quiz 1.webp",
+        preview: "Mid-quiz 1.webp",
+        period: "Midterm"
+    },
+
+    {
+        name: "Mid-long quiz.webp",
+        type: "image/webp",
+        path: "Mid-long quiz.webp",
+        preview: "Mid-long quiz.webp",
+        period: "Midterm"
     }
 
 ];
@@ -857,6 +895,14 @@ function initFlexibleFiles(
 
     let data = loadData(storageKey);
 
+    if (type === "quiz") {
+        data = data.filter(
+            fileData =>
+                fileData &&
+                fileData.name !== "Mid-exam.webp"
+        );
+    }
+
     if (
         !Array.isArray(data) ||
         data.length === 0
@@ -902,7 +948,7 @@ function initFlexibleFiles(
 
             if (required) {
 
-                fileData.period = "Prelim";
+                fileData.period = required.period;
 
                 if (!fileData.preview) {
                     fileData.preview =
@@ -934,6 +980,7 @@ function initFlexibleFiles(
                 data.push(
                     structuredClone(requiredFile)
                 );
+
             }
 
         });
