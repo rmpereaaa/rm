@@ -796,17 +796,17 @@ const DEFAULT_QUIZ = [
     },
 
     {
-        name: "Mid-quiz 2.jpg",
+        name: "Mid-long quiz.jpg",
         type: "image/jpeg",
-        path: "Mid-quiz 2.jpg",
+        path: "Mid-long quiz.jpg",
         preview: "Mid-quiz 2.jpg",
         period: "Midterm"
     },
 
     {
-        name: "Mid-quiz 3.jpg",
+        name: "Mid-quiz 2.jpg",
         type: "image/jpeg",
-        path: "Mid-quiz 3.jpg",
+        path: "Mid-quiz 2.jpg",
         preview: "Mid-quiz 3.jpg",
         period: "Midterm",
         comment: "28/30"
