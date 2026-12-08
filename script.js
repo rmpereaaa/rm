@@ -1129,12 +1129,40 @@ function initFlexibleFiles(
             container.innerHTML = "";
 
 
-            const periodFiles =
-                data.filter(
-                    fileData =>
-                        fileData &&
-                        fileData.period === period
-                );
+          
+const periodFiles = data.filter(fileData =>
+    fileData &&
+    fileData.period === period
+);
+
+// Numbering always starts at 1 for each period
+const totalFiles = periodFiles.length;
+
+if (totalFiles === 0) {
+    currentSlide[period] = 0;
+
+    container.appendChild(
+        renderFileCard({
+            type,
+            fileData: null,
+            period,
+            onReplace: () => {
+                addFileToPeriod(period);
+            }
+        })
+    );
+
+    return;
+}
+
+currentSlide[period] = Math.max(
+    0,
+    Math.min(currentSlide[period], totalFiles - 1)
+);
+
+const index = currentSlide[period];
+const fileData = periodFiles[index];
+
 
 
             /* NO FILE */
