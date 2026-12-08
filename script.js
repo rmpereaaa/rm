@@ -810,7 +810,7 @@ const DEFAULT_QUIZ = [
         preview: "Mid-quiz 2.jpg",
         period: "Midterm",
         comment: "28/30"
-    }
+    },
 
 ];
 
